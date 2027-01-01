@@ -1,15 +1,17 @@
-[project]
-id = "doernex"
-name = "Doernex"
-
-[technologies]
+[context]
+documents = ["README.md", "docs/context.md"]
 
 [commands]
+format = ["uv", "run", "--locked", "ruff", "format", "--check", "."]
+test = ["uv", "run", "--locked", "pytest", "-q"]
+
+[workflow]
+default = "feature"
+
+[technologies]
 
 [quality]
 
 [tests]
 
 [security]
-
-[workflow]
