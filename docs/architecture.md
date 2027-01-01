@@ -1,6 +1,6 @@
 # DoerNex — Architecture
 
-## 1. Vue d’ensemble
+## Vue d’ensemble
 
 DoerNex est une bibliothèque Python d’outillage déterministe pour inspecter, analyser et contrôler des projets logiciels. Elle expose ses capacités via un SDK Python, une CLI et un serveur MCP local. Elle ne pilote pas de LLM.
 
@@ -9,7 +9,9 @@ DoerNex est une bibliothèque Python d’outillage déterministe pour inspecter,
 - Résultats structurés, versionnés et traçables.
 - Lecture seule par défaut, mutations soumises à approbation.
 
-## 2. Architecture hexagonale
+DoerNex est distribué comme package installable. Le SDK est une interface publique de premier ordre. Les plugins étendent les capacités.
+
+## Architecture hexagonale
 
 | Élément              | Responsabilité                                                  |
 | -------------------- | --------------------------------------------------------------- |
@@ -32,9 +34,9 @@ CLI / SDK / MCP stdio
  Fichiers / stockage / outils
 ```
 
-Les dépendances du code pointent vers le cœur. Le domaine reste indépendant des frameworks et des adaptateurs. Les interfaces partagent les mêmes cas d’utilisation. Utiliser pathlib pour les chemins multiplateformes.
+DoerNex fournit des capacités aux développeurs et aux systèmes agentiques. Les dépendances du code pointent vers le cœur. Le domaine reste indépendant des frameworks et des adaptateurs. Les interfaces partagent les mêmes cas d’utilisation. Utiliser pathlib pour les chemins multiplateformes.
 
-## 3. Domaines
+## Domaines
 
 | Domaine                  | Responsabilité                                     |
 | ------------------------ | -------------------------------------------------- |
@@ -47,7 +49,7 @@ Les dépendances du code pointent vers le cœur. Le domaine reste indépendant d
 | Environment Intelligence | Environnements et prérequis                        |
 | Execution Intelligence   | Opérations contrôlées et suivi                     |
 
-## 4. Interfaces et échanges
+## Interfaces et échanges
 
 Le registre de commandes décrit les capacités, leurs schémas et leurs permissions. Le SDK, la CLI et MCP s’appuient sur ce registre et retournent des résultats normalisés. Les données métier sont reproductibles à entrées et état identiques.
 
@@ -55,7 +57,7 @@ MCP utilise uniquement le transport stdio dans le périmètre initial. REST et M
 
 Les signatures, options CLI, codes de sortie et schémas détaillés relèvent des références d’interface.
 
-## 5. Technologies
+## Technologies
 
 | Usage                    | Choix                       |
 | ------------------------ | --------------------------- |
@@ -70,13 +72,13 @@ Les signatures, options CLI, codes de sortie et schémas détaillés relèvent d
 
 La couverture des langages et outils progresse de la détection vers l’analyse des relations et impacts.
 
-## 6. Extensibilité et données
+## Extensibilité et données
 
 Les plugins utilisent Python Entry Points et des contrats versionnés. Le stockage passe par un port sortant. La mémoire sert aux résultats temporaires et SQLite à l’historique facultatif et à la provenance.
 
 Les opérations sont contrôlées. Les mutations nécessitent une approbation liée à l’opération et à l’état pertinent du projet.
 
-## 7. Organisation du dépôt
+## Organisation du dépôt
 
 ```text
 src/doernex/
@@ -92,8 +94,10 @@ src/doernex/
 └── bootstrap/
 ```
 
+La racine contient aussi pyproject.toml, uv.lock, README.md, CHANGELOG.md, docs/, examples/ et tests/. Les tests peuvent être répartis entre unit/, integration/, functional/, contracts/ et fixtures/.
+
 Structure indicative. `bootstrap` assemble les dépendances. Les composants sont ajoutés selon les besoins.
 
-## 8. Documentation complémentaire
+## Documentation complémentaire
 
 Les références dédiées précisent les commandes, les contrats de données, les erreurs, les règles d’inventaire, les plugins et les procédures de développement. Les choix détaillés restent dans ces documents. Le package suit SemVer et les schémas publics sont versionnés.
