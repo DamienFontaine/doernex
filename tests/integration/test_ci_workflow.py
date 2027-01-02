@@ -40,5 +40,3 @@ def test_ci_does_not_ignore_failures() -> None:
     assert "continue-on-error:" not in workflow
     assert "|| true" not in workflow
     assert "|| exit 0" not in workflow
-
-
