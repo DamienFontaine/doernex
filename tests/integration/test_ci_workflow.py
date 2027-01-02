@@ -12,6 +12,24 @@ def test_ci_platform_matrix() -> None:
     assert "os: [ubuntu-latest, windows-latest]" in workflow
 
 
+def test_ci_checks_host_before_sync() -> None:
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    lines = [line.strip() for line in workflow.splitlines()]
+    steps = [
+        "uses: actions/checkout@v4",
+        "uses: actions/setup-python@v5",
+        "run: python scripts/identify_repository_host.py",
+        "uses: astral-sh/setup-uv@v6",
+        "run: uv sync --locked",
+    ]
+
+    for step in steps:
+        assert lines.count(step) == 1, step
+
+    positions = [lines.index(step) for step in steps]
+    assert positions == sorted(positions)
+
+
 @pytest.mark.parametrize(
     "command",
     [
