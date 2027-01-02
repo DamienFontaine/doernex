@@ -1,4 +1,6 @@
-# Depuis le clone réel, confirmer l’hébergement avec le script ci-dessous.
+# Hébergement vérifié sur le clone réel le 2027-01-02 avec identify_repository_host.py.
+# Résultat : Hébergement Git détecté : github.com
+# Plateforme confirmée : GitHub. GitHub Actions convient.
 # La CI vérifie également l’origine Git après récupération du dépôt.
 name: CI
 
