@@ -1,5 +1,5 @@
-# Configuration provisoire, à confirmer après identification du dépôt réel.
-# Depuis le clone réel, exécuter python scripts/identify_repository_host.py.
+# Depuis le clone réel, confirmer l’hébergement avec le script ci-dessous.
+# La CI vérifie également l’origine Git après récupération du dépôt.
 name: CI
 
 on:
@@ -26,6 +26,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Vérifier l’hébergement Git
+        run: python scripts/identify_repository_host.py
 
       - name: Installer uv
         uses: astral-sh/setup-uv@v6

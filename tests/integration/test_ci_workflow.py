@@ -15,6 +15,7 @@ def test_ci_platform_matrix() -> None:
 @pytest.mark.parametrize(
     "command",
     [
+        "python scripts/identify_repository_host.py",
         "uv sync --locked",
         "uv run --locked ruff format --check .",
         "uv run --locked ruff check .",
