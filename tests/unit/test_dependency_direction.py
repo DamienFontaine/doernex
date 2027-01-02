@@ -26,9 +26,7 @@ def imported_names(source: str, package: str) -> set[str]:
 
             if base:
                 names.add(base)
-                names.update(
-                    f"{base}.{alias.name}" for alias in node.names if alias.name != "*"
-                )
+                names.update(f"{base}.{alias.name}" for alias in node.names if alias.name != "*")
 
     return names
 
