@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Synchroniser les dépendances verrouillées
+        run: uv sync --locked
+
+      - name: Vérifier le formatage
+        run: uv run --locked ruff format --check .
+
+      - name: Vérifier les règles Ruff
+        run: uv run --locked ruff check .
+
+      - name: Vérifier les types
+        run: uv run --locked mypy src
+
+      - name: Exécuter les tests
+        run: uv run --locked pytest -q
+
+      - name: Construire la distribution
+        run: uv build
