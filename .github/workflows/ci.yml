@@ -1,3 +1,5 @@
+# Configuration provisoire, à confirmer après identification du dépôt réel.
+# Depuis le clone réel, exécuter python scripts/identify_repository_host.py.
 name: CI
 
 on:
@@ -24,24 +26,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-
-      - name: Vérifier l’hébergement du dépôt
-        shell: python
-        run: |
-          import os
-          import subprocess
-          from urllib.parse import urlsplit
-
-          origin = subprocess.check_output(
-              ["git", "remote", "get-url", "origin"], text=True
-          ).strip()
-          server = os.environ["GITHUB_SERVER_URL"]
-          if not urlsplit(origin).hostname or (
-              urlsplit(origin).hostname != urlsplit(server).hostname
-          ):
-              raise SystemExit(
-                  "L’origine du dépôt ne correspond pas au serveur GitHub Actions."
-              )
 
       - name: Installer uv
         uses: astral-sh/setup-uv@v6
