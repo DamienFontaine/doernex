@@ -1,3 +1,5 @@
+import subprocess
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -40,3 +42,29 @@ def test_ci_does_not_ignore_failures() -> None:
     assert "continue-on-error:" not in workflow
     assert "|| true" not in workflow
     assert "|| exit 0" not in workflow
+
+
+@pytest.mark.parametrize(
+    ("origin", "accepted"),
+    [
+        ("https://github.com/example/doernex.git", True),
+        ("https://other.example/example/doernex.git", False),
+        ("/local/doernex", False),
+    ],
+)
+def test_ci_host_verification(
+    monkeypatch: pytest.MonkeyPatch, origin: str, accepted: bool
+) -> None:
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    step = workflow.split("      - name: Vérifier l’hébergement du dépôt\n", 1)[1]
+    step = step.split("\n      - name:", 1)[0]
+    script = textwrap.dedent(step.split("        run: |\n", 1)[1])
+
+    monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+    monkeypatch.setattr(subprocess, "check_output", lambda *args, **kwargs: origin)
+
+    if accepted:
+        exec(script, {})
+    else:
+        with pytest.raises(SystemExit, match="L’origine du dépôt"):
+            exec(script, {})
