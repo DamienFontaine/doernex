@@ -1,0 +1,1 @@
+"""Éléments communs de DoerNex."""
