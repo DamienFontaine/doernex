@@ -52,9 +52,7 @@ def test_ci_does_not_ignore_failures() -> None:
         ("/local/doernex", False),
     ],
 )
-def test_ci_host_verification(
-    monkeypatch: pytest.MonkeyPatch, origin: str, accepted: bool
-) -> None:
+def test_ci_host_verification(monkeypatch: pytest.MonkeyPatch, origin: str, accepted: bool) -> None:
     workflow = WORKFLOW.read_text(encoding="utf-8")
     step = workflow.split("      - name: Vérifier l’hébergement du dépôt\n", 1)[1]
     step = step.split("\n      - name:", 1)[0]
