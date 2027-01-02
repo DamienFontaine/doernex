@@ -25,6 +25,24 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Vérifier l’hébergement du dépôt
+        shell: python
+        run: |
+          import os
+          import subprocess
+          from urllib.parse import urlsplit
+
+          origin = subprocess.check_output(
+              ["git", "remote", "get-url", "origin"], text=True
+          ).strip()
+          server = os.environ["GITHUB_SERVER_URL"]
+          if not urlsplit(origin).hostname or (
+              urlsplit(origin).hostname != urlsplit(server).hostname
+          ):
+              raise SystemExit(
+                  "L’origine du dépôt ne correspond pas au serveur GitHub Actions."
+              )
+
       - name: Installer uv
         uses: astral-sh/setup-uv@v6
         with:
