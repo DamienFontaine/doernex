@@ -67,7 +67,17 @@ src/doernex/
 
 Les composants du Sprint 0 contiennent les initialisations nécessaires à ces frontières. Les interfaces fonctionnelles seront ajoutées dans les sprints suivants.
 
-Les tests sont répartis entre `tests/unit/` et `tests/integration/`. Les documents de référence se trouvent dans `docs/`.
+Le domaine reste indépendant de l’application, des adaptateurs et de la composition des dépendances. L’application définit les cas d’utilisation et les ports sans dépendre des adaptateurs ni de `bootstrap`. Le Sprint 0 fournit les emplacements et les initialisations nécessaires à ces frontières.
+
+## Tests de fondation et CI
+
+Les tests sont répartis entre `tests/unit/` et `tests/integration/`. Ils vérifient les imports des sous-packages, le sens des dépendances et l’absence de chargement des adaptateurs lors de l’import du domaine ou de l’application.
+
+Les tests d’intégration vérifient également la synchronisation avec le verrouillage, l’installation des outils de développement et l’import du package depuis une distribution construite dans un environnement isolé.
+
+La CI exécute sous Windows et Linux, avec Python 3.12, la synchronisation verrouillée, les contrôles Ruff et mypy, les tests pytest et la construction de la distribution. Sa configuration se trouve dans `.github/workflows/ci.yml`.
+
+Les documents de référence se trouvent dans `docs/`.
 
 ## Configuration DevTool
 
