@@ -1,0 +1,59 @@
+[workflow]
+id = "analyze"
+name = "Analyse sans modification"
+version = 1
+
+[[steps]]
+id = "analyze"
+kind = "agent"
+agent = "product_manager"
+output = "need"
+context = ["documents"]
+
+[[steps]]
+id = "discover"
+kind = "agent"
+agent = "architect"
+output = "discovery"
+inputs = ["analyze"]
+context = ["map", "documents"]
+
+[[steps]]
+id = "plan"
+kind = "agent"
+agent = "architect"
+output = "plan"
+inputs = ["analyze", "discover"]
+context = ["map"]
+
+[[steps]]
+id = "challenge"
+kind = "agent"
+agent = "challenger"
+output = "challenge"
+inputs = ["analyze", "plan"]
+on_failure = "plan"
+
+[[steps]]
+id = "approval"
+kind = "approval"
+approval = "plan"
+subject = ["discover", "plan", "challenge"]
+on_reject = "plan"
+
+[[steps]]
+id = "tasks"
+kind = "tasks"
+source = "plan"
+on_failure = "plan"
+
+[[steps]]
+id = "finalize"
+kind = "report"
+
+[[steps]]
+id = "final_approval"
+kind = "approval"
+approval = "finalization"
+subject = ["finalize"]
+on_reject = "plan"
