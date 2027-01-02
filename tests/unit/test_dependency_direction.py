@@ -76,3 +76,26 @@ def test_dependency_check_detects_forbidden_imports(
     forbidden = ("doernex.adapters", "doernex.bootstrap")
 
     assert expected in forbidden_imports(source, package, forbidden)
+
+
+def test_domain_cannot_import_application() -> None:
+    assert forbidden_imports(
+        "from doernex import application",
+        "doernex.domain",
+        FORBIDDEN_DEPENDENCIES["domain"],
+    ) == {"doernex.application"}
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "import doernex.adapters_extra",
+        "import doernex.bootstrap_extra",
+    ],
+)
+def test_dependency_check_respects_package_boundaries(source: str) -> None:
+    assert not forbidden_imports(
+        source,
+        "doernex.application",
+        FORBIDDEN_DEPENDENCIES["application"],
+    )
